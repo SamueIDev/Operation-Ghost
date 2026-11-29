@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Joker-Themed IPs (with Ghost Option and HAHAHA Animation)</title>
+  <style>
+    /* Joker-themed background: a purple radial gradient fading to black */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      text-align: center;
+      background: radial-gradient(circle, #200020 0%, #000000 100%);
+      color: #00ff00; /* Joker-green text */
+    }
+
+    h1, h2 {
+      margin: 2rem 0 1rem 0;
+      text-shadow: 2px 2px 6px #008000; /* subtle green shadow for “pop” */
+    }
+
+    /* Center the table; use green accents for Joker’s flair */
+    table {
+      margin: 2rem auto;
+      border: 2px solid #00ff00;
+      border-collapse: collapse;
+      width: 60%;
+      max-width: 800px;
+      background-color: #2a002a; /* Dark purple */
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    th, td {
+      border: 1px solid #00ff00;
+      padding: 1rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #3e003e; 
+      color: #00ff00;
+    }
+
+    /* Links in table cells, tinted greenish */
+    a {
+      color: #a0ff90;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Joker-styled buttons */
+    .action-btn {
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      background-color: #4e004e;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      text-transform: uppercase;
+      transition: background-color 0.3s;
+      margin: 0 0.3rem;
+    }
+    .action-btn:hover {
+      background-color: #00ff00; 
+      color: #4e004e; /* inverted colors on hover */
+    }
+
+    /* Visible history of “opened” IPs (non-ghost) */
+    #historyList {
+      list-style-type: decimal;
+      text-align: left;
+      margin: 1rem auto 2rem auto;
+      width: fit-content;
+      color: #a0ff90;
+      font-weight: bold;
+    }
+
+    /* Modal (popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    .modal-content {
+      background-color: #2a002a;
+      margin: 10% auto;
+      padding: 1rem;
+      width: 40%;
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 20px #00ff00;
+      text-align: left;
+      position: relative;
+    }
+
+    /* Close button for modal */
+    .close {
+      color: #00ff00;
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #4cff4c; 
+    }
+
+    /* List inside the modal (placeholder details) */
+    #modal-filepaths {
+      list-style-type: disc;
+      margin-top: 1rem;
+      margin-left: 1.5rem;
+      color: #a0ff90;
+    }
+
+    /* 
+      “Slap HAHAHA” Joker animation:
+      - Hidden by default
+      - Large green text
+      - Keyframes scale in/out quickly
+    */
+    #jokerLaugh {
+      display: none;
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      font-weight: bold;
+      color: #00ff00;
+      text-shadow: 2px 2px 4px #008000;
+      z-index: 1000; /* Above the modal background */
+    }
+
+    @keyframes hahaSlap {
+      0% {
+        transform: translateX(-50%) scale(0);
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(-50%) scale(1.3);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-50%) scale(0);
+        opacity: 0;
+      }
+    }
+    /* When we add this class, the element appears and does the slap */
+    .show-laugh {
+      display: block;
+      animation: hahaSlap 1s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Joker’s IP watchlist</h1>
+
+<!-- Table of IP addresses and placeholder websites -->
+<table>
+  <thead>
+    <tr>
+      <th>IP Address</th>
+      <th>Customers</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Example row 1 -->
+    <tr>
+      <td>123.45.67.89</td>
+      <td>
+        <a href="#" onclick="alert('Visiting example1.com');">
+            Ukrainians
+        </a>
+      </td>
+      <td>
+        <!-- Regular "Open" logs the IP in the visible history -->
+        <button class="action-btn"
+                onclick="openIp('123.45.67.89', [
+                  'C:\\\\Program Files\\\\Example1\\\\config.ini',
+                  'C:\\\\Users\\\\Joker\\\\Desktop\\\\secret_notes.txt'
+                ])">
+          Open
+        </button>
+        <!-- "Open as Ghost" avoids logging the IP -->
+        <button class="action-btn"
+                onclick="openIpGhost('123.45.67.89', [
+                  'C:\\\\Program Files\\\\Example1\\\\config.ini',
+                  'C:\\\\Users\\\\Joker\\\\Desktop\\\\secret_notes.txt'
+                ])">
+          Open as Ghost
+        </button>
+      </td>
+    </tr>
+    <!-- Example row 2 -->
+    <tr>
+      <td>98.76.54.32</td>
+      <td>
+        <a href="#" onclick="alert('Visiting example2.org');">
+          "Blacks"
+        </a>
+      </td>
+      <td>
+        <button class="action-btn"
+                onclick="openIp('98.76.54.32', [
+                  'D:\\\\Data\\\\Logs\\\\example2_log.txt',
+                  'D:\\\\Games\\\\joker_config.ini'
+                ])">
+          Open
+        </button>
+        <button class="action-btn"
+                onclick="openIpGhost('98.76.54.32', [
+                  'D:\\\\Data\\\\Logs\\\\example2_log.txt',
+                  'D:\\\\Games\\\\joker_config.ini'
+                ])">
+          Open as Ghost
+        </button>
+      </td>
+    </tr>
+    <!-- Example row 3 -->
+    <tr>
+      <td>192.168.0.1</td>
+      <td>
+        <a href="#" onclick="alert('Visiting example3.net');">
+          Asians
+        </a>
+      </td>
+      <td>
+        <button class="action-btn"
+                onclick="openIp('192.168.0.1', [
+                  'C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts',
+                  'E:\\\\Backups\\\\joker_backup.zip'
+                ])">
+          Open
+        </button>
+        <button class="action-btn"
+                onclick="openIpGhost('192.168.0.1', [
+                  'C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts',
+                  'E:\\\\Backups\\\\joker_backup.zip'
+                ])">
+          Open as Ghost
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Visible history of opened IPs -->
+<h2>History of Opened IPs</h2>
+<ul id="historyList"></ul>
+
+<!-- Modal structure for additional IP details -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="closeBtn" class="close">&times;</span>
+    <h3>History of IP</h3>
+    <ul id="modal-filepaths"></ul>
+  </div>
+</div>
+
+<!-- Hidden "HAHAHAHA" overlay (Joker laugh) -->
+<div id="jokerLaugh">HAHAHAHA!</div>
+
+<script>
+  /**
+   * openIp:
+   *  - Adds the IP to the #historyList
+   *  - Shows the modal with IP details
+   *  - Triggers the Joker “slap” animation
+   */
+  function openIp(ip, filePaths) {
+    logIp(ip);
+    showHistoryOfIP(filePaths);
+    triggerJokerLaugh();
+  }
+
+  /**
+   * openIpGhost:
+   *  - DOES NOT log the IP
+   *  - Shows the modal with IP details
+   *  - Triggers the Joker “slap” animation
+   */
+  function openIpGhost(ip, filePaths) {
+    showHistoryOfIP(filePaths);
+    triggerJokerLaugh();
+  }
+
+  /**
+   * Appends the IP to the visible history list
+   */
+  function logIp(ip) {
+    const historyList = document.getElementById("historyList");
+    const newEntry = document.createElement("li");
+    newEntry.textContent = ip;
+    historyList.appendChild(newEntry);
+  }
+
+  /**
+   * Displays the modal, populating it with IP "history" data
+   */
+  function showHistoryOfIP(paths) {
+    const list = document.getElementById("modal-filepaths");
+    list.innerHTML = ""; // clear old items
+
+    // Insert new items
+    paths.forEach(path => {
+      const li = document.createElement("li");
+      li.textContent = path;
+      list.appendChild(li);
+    });
+
+    // Show the modal
+    document.getElementById("modal").style.display = "block";
+  }
+
+  /**
+   * Quick “slap HAHAHA” animation in the center of the screen
+   */
+  function triggerJokerLaugh() {
+    const jokerLaugh = document.getElementById("jokerLaugh");
+    // Remove any existing animation class to reset it
+    jokerLaugh.classList.remove("show-laugh");
+    
+    // Trigger a reflow (so removing and then adding the class restarts the animation)
+    void jokerLaugh.offsetWidth; 
+
+    // Add the animation class
+    jokerLaugh.classList.add("show-laugh");
+  }
+
+  // Close the modal by clicking “×”
+  document.getElementById("closeBtn").onclick = function() {
+    document.getElementById("modal").style.display = "none";
+  };
+
+  // Close the modal if the user clicks outside it
+  window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+</script>
+
+</body>
+</html>
